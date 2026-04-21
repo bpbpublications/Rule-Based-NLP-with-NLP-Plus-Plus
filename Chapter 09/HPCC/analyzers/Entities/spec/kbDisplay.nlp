@@ -1,0 +1,13 @@
+###############################################
+# FILE: kbdisplay
+# SUBJ: comment
+# AUTH: David de Hilster
+# CREATED: 2023-7-18 15:1:8
+# MODIFIED:
+###############################################
+
+@CODE
+
+DisplayKB(G("people"),2);
+
+@@CODE

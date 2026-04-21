@@ -1,0 +1,16 @@
+
+# _xALPHA
+
+## Purpose
+Match an alphabetic token,  including accented and other extended ANSI chars. 
+
+
+## Remarks
+
+## Example
+
+## See Also
+[_xCAP](_xCAP.md), [_xNUM](_xNUM.md), [_xCTRL](_xCTRL.md), [Special Rule Elements](NLP_PP_Stuff/Special_rule_elements.md)
+
+
+Original HTML help file: [_xALPHA](https://visualtext.org/help/_xALPHA.htm)

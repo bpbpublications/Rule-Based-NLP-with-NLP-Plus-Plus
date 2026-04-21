@@ -1,0 +1,6 @@
+Sequence file is:
+dicttokz
+NOHASH rule: _xNIL [] [] <- _xSTART [1,1] [] _xWILD [0,0 fails=(_body)] [] _body [1,1] [] _xWILD [0,0 fails=(xEnd)] [] @@
+
+Passes: (dicttok,nil) (nlp,htmlTags) (nlp,body) (nlp,trim) (nlp,comments) (nlp,span) (nlp,spanType) (nlp,font) (nlp,paras) (nlp,paraEmpty) (nlp,paraType) (nlp,listItems) (nlp,lists) (nlp,tables) (nlp,tr) (nlp,td) (nlp,tableColumns) (nlp,headers) (nlp,seeAlso) (nlp,inParas) (nlp,nestedSpans) (nlp,output) 
+

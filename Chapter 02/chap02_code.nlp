@@ -1,0 +1,579 @@
+###############################################################################
+# Chapter 2 – NLP++ Architecture and Language
+# All code samples extracted in order of appearance
+###############################################################################
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 1  (p.18)
+# LINES_nosp pass – mark root node with paragraph info
+# ─────────────────────────────────────────────────────────────────────────────
+
+@PATH _ROOT
+@PRE
+<2,2> varz("NL");
+<3,3> var("NL")
+@POST
+ if (N("NL",1) > 1) {
+ ++X("PARS"); # Count potential paragraphs.
+ ++S("PAR");
+ }
+ singler(1,2);
+
+@RULES
+_LINE [unsealed] <-
+_xANY
+_xWILD [star fail=(_dummy)]
+_xANY [opt lookahead]
+@@
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 2  (p.19)
+# Typical analyzer.seq file
+# ─────────────────────────────────────────────────────────────────────────────
+
+dicttokz nil # Gen: Convert input to token list
+folder  initStuff # Folder name
+nlp init # initialize KB
+nlp     KBFuncs    # KB Library functions
+nlp     funcs    # User defined functions
+end  initStuff # end of initStuff folder
+nlp LinesDictTokZ # Break text into lines
+rec     numbered    # Categorize the numbers
+…
+/nlp output # Output the result to appropriate output
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 3  (p.24)
+# @DECL region – function definition and call
+# ─────────────────────────────────────────────────────────────────────────────
+
+@DECL
+
+myfunction(L("var"))    # Define your function.
+{
+"output.txt" << "Entering myfunction." << "\n";
+    G("tmp") = L("var");   # Assign value to global var. (Not good practice)
+L("tmp") = L("var"); # Assign value to local var.
+return L("tmp") * 2; # Return a value.
+}
+
+@CODE
+"output.txt" << myfunction(3) << "\n"; # Call your function.
+@@CODE
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 4  (p.25)
+# @PATH context – _datetime rule within _paragraph > _sentence
+# ─────────────────────────────────────────────────────────────────────────────
+
+@PATH _ROOT _paragraph _sentence # <====== Context line
+# (1) (2) (3)
+@RULES
+_datetime <-
+_date
+_time
+@@
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 5  (p.26)
+# @NODES context – prepositional phrase within _sentence and _title
+# ─────────────────────────────────────────────────────────────────────────────
+
+@NODES _sentence _title   #  Context line of unsealed nodes
+
+@RULES
+_pp <-
+_prep
+_np
+@@
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 6  (p.37)
+# @POST with single() – debug print then reduce _det + _noun to _np
+# ─────────────────────────────────────────────────────────────────────────────
+
+@POST
+"debug.txt" << "Matched phrase: " << phrasetext() << "\n";
+single();
+
+@RULES
+_np <- _det _noun @@
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 7  (p.37)
+# @POST present but no reduce – no _np node created (illustrative)
+# ─────────────────────────────────────────────────────────────────────────────
+
+@POST
+"debug.txt" << phrasetext() << "\n";
+
+@RULES
+_np <- _det _noun @@  # (Replace _np with _xNIL)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 8  (p.38)
+# singler() with lookahead – reduce _det _noun _noun, skip _verb
+# ─────────────────────────────────────────────────────────────────────────────
+
+@POST
+"debug.txt" << phrasetext() << "\n";
+singler(1,3);
+
+@RULES
+_np <- _det _noun _noun _verb [lookahead] @@
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 9  (p.38)
+# singler() lookahead – reduce "the three bears", continue at _vg
+# ─────────────────────────────────────────────────────────────────────────────
+
+@POST
+singler(1,3);
+@RULES
+_np <- the three bears _vg [lookahead] @@
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 10  (p.40)
+# unsealed suggested element – _sentence node visible to @NODES
+# ─────────────────────────────────────────────────────────────────────────────
+
+@RULES
+_sentence [unsealed] <- _xWILD [plus] \. @@
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 11  (p.40)
+# @NODES _np – count noun nodes within unsealed _sentence ancestors
+# ─────────────────────────────────────────────────────────────────────────────
+
+@NODES _np
+
+@POST
+++X("nouns");
+@RULES
+_xNIL <- _noun @@
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 12  (p.40)
+# base modifier – stop singlet chain at _np
+# ─────────────────────────────────────────────────────────────────────────────
+
+@RULES
+_np [base] <- _noun @@
+
+# Subsequent rule – singlet will NOT look below the base-marked _np:
+@RULES
+_np <- _adj _noun [s] @@
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 13  (p.44)
+# @PRE example – date rule with range checks (Mon, 25 August 2025)
+# ─────────────────────────────────────────────────────────────────────────────
+
+###############################################
+# Fri, 12 Dec 2014
+###############################################
+
+@PRE
+<1,1> var("day");
+<3,3> var("day");
+<4,4> var("month");
+<5,5> var("year");
+
+@POST
+S("weekday") = N("day",1);
+S("day") = num(N("$text",3));
+S("month") = N("month",4);
+S("year") = num(N("$text",5));
+single();
+
+@RULES
+_date <-
+_xALPHA ### (1)
+\, [opt] ### (2)
+_xNUM ### (3)
+_xALPHA ### (4)
+_xNUM ### (5)
+@@
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 14  (p.48)
+# Global variables – initialization pass examples
+# ─────────────────────────────────────────────────────────────────────────────
+
+@CODE
+
+G("kb") = getconcept(findroot(),"kb");
+SaveKB("mykb.kbb",G("kb"),2);
+
+@@CODE
+
+# Typical global flags:
+# G("verbose") = 1; # Flag verbose output.
+# G("error") = 1;   # Flag error output.
+# G("hilite") = 1;  # Flag highlighting passes.
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 15  (p.49)
+# L (local) variable example inside @DECL and @CODE
+# ─────────────────────────────────────────────────────────────────────────────
+
+@DECL
+
+myfunction(L("var"))    # Define your function.
+{
+"output.txt" << "Entering myfunction." << "\n";
+    G("tmp") = L("var");   # Assign value to global variable.
+    L("tmp") = L("var");   # Assign value to local variable.
+return L("tmp") * 2; # Return a value.
+}
+
+@CODE
+L("starting value") = 3;
+L("new value") = myfunction(L("starting value"));# Call function.
+@@CODE
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 16  (p.50)
+# N variable – _np rule, copy noun text to suggested node
+# ─────────────────────────────────────────────────────────────────────────────
+
+@POST
+S("attribute") = N("$text",2);
+S("head") = N("$text",3);
+single();
+
+@RULES
+_np <-
+_det ### (1)
+_adj ### (2)
+_noun [plus] ### (3)
+@@
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 17  (p.50)
+# Loop through multiple nodes matched by a single phrase element
+# ─────────────────────────────────────────────────────────────────────────────
+
+L("first") = eltnode(3); # First node matching elt 3.
+L("last") = lasteltnode(3); # Last node matching elt 3.
+# Loop through nodes matching elt 3.
+L("n") = L("first"); # Setup an iterator.
+L("end") = pnnext(L("last")); # One past the matched nodes, else 0.
+while (L("n") != L("end")) # Loop through matched nodes.
+{
+"output.txt"<< "node text=" # Print each node's text to a file.
+<< pnvar(L("n"),"$text") << "\n";
+L("n") = pnnext(L("n")); # Move to next parse tree node.
+}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 18  (p.51)
+# S variable – copy _noun text to suggested _np node's "root" attr
+# ─────────────────────────────────────────────────────────────────────────────
+
+@POST
+S("root") = N("$text",2); # attr "root" = node text matching elt 2.
+single();
+
+@RULES
+_np <-
+_det [opt] ### (1)
+_noun ### (2)
+@@
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 19  (p.52)
+# X variable – copy year from _datetime to _sentence context node
+# ─────────────────────────────────────────────────────────────────────────────
+
+@PATH _ROOT _paragraph _sentence _datetime
+# 1 2 3 4
+@POST
+X("year",3) = N("year",1);
+@RULES
+_xNIL <- _datetime ### 1
+@@
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 20  (p.53)
+# X variable with @NODES – mark context node, count nouns
+# ─────────────────────────────────────────────────────────────────────────────
+
+@NODES _LINE _TEXTZONE
+
+@POST
+S("root") = N("$text",2);
+X("found") = 1;
+++X("noun");
+single();
+
+@RULES
+_np <-
+_det [opt] ### (1)
+_noun ### (2)
+@@
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 21  (p.58)
+# Loosely typed variables and arrays
+# ─────────────────────────────────────────────────────────────────────────────
+
+G("tmp") = 123;
+G("tmp") = "abc";
+
+# Array (zero-based):
+G("tmp")[0] = 123;
+G("tmp")[1] = "abc";
+
+# Traverse array with iterator:
+L("ii") = 0;
+L("val1") = G("tmp")[L("ii")];
+L("val2") = G("tmp")[++L("ii")];
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 22  (p.60)
+# Conditional statements – CopyConAttrs function from KBFuncs.nlp
+# ─────────────────────────────────────────────────────────────────────────────
+
+if (L("type") == 1) {
+addnumval(L("to"),L("name"),getnumval(L("vals")));
+} else if (L("type") == 2) {
+addconval(L("to"),L("name"),getconval(L("vals")));
+} else if (L("type") == 3) {
+        addnumval(L("to"),L("name"),getfltval(L("vals")));
+} else {
+addstrval(L("to"),L("name"),getstrval(L("vals")));
+}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 23  (p.60)
+# while loops – four iterator types
+# ─────────────────────────────────────────────────────────────────────────────
+
+    while (L("con")) { # KB CONCEPT LIST
+        # do something with the concept
+L("con") = next(L("con"));
+}
+    while (L("node")) { # PARSE TREE NODE LIST
+        # do something with the node
+L("node") = pnnext(L("node"));
+}
+    while (L("attr")) { # CONCEPT ATTRIBUTE LIST
+        # do something with the concept attribute
+L("attr") = nextattr(L("attr"));
+}
+    while (L("val")) { # CONCEPT ATTRIBUTE-VALUE LIST
+        # do something with the concept value
+L("val") = nextval(L("val"));
+}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 24  (p.61)
+# Array iteration loop
+# ─────────────────────────────────────────────────────────────────────────────
+
+L("len") = arraylength(L("arr")); # Length always 1 or more.
+L("ii") = 0; # Zero-based iterator.
+while (L("ii") < L("len")) { # Loop through array ...
+# Do something with nth array element.
+"output.txt" << L("arr")[L("ii")] << "\n";
+++L("ii"); # Iterate to next array element.
+}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 25  (p.62)
+# Concept loop – MakeCountCon to record sentences in KB
+# ─────────────────────────────────────────────────────────────────────────────
+
+@POST
+S("con") = MakeCountCon(G("article"),"sentence");
+addstrval(S("con"),"text",N("$text",1));
+single();
+
+@RULES
+_sentence <-
+_xWILD [fail=(_endSent _BLANKLINE)] ### (1)
+_xWILD [one match=(_endSent _BLANKLINE)] ### (2)
+@@
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 26  (p.64)
+# Parse tree node loop – traverse paragraphs and sentences
+# ─────────────────────────────────────────────────────────────────────────────
+
+L("para") = pndown(pnroot()); # Paragraphs are under root.
+
+while (L("para")) { # Iterate through paragraphs.
+    L("sent") = pndown(L("para")); # Sentence is under paragraph.
+
+    while (L("sent")) {  # Iterate through sentences.
+L("con") = MakeCountCon(G("sentences"),"sentence");
+addstrval(L("con"),"text",pnvar(L("sent"),"$text"));
+L("sent") = pnnext(L("sent"));
+}
+
+L("para") = pnnext(L("para"));
+}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 27  (p.65)
+# Concept attribute loop
+# ─────────────────────────────────────────────────────────────────────────────
+
+G("attrList") = findattrs(G("fruit"));
+
+while(G("attrList")) {
+getsval(G("attrList")) << "\n";
+G("attrList") = nextattr(G("attrList"));
+}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 28  (p.65)
+# Concept attribute value loop
+# ─────────────────────────────────────────────────────────────────────────────
+
+G("valList") = attrvals(G("attrList"));
+
+while(G("valList")) {
+L("name") = attrname(G("valList"));
+G("valList") = nextval(G("valList"));
+}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 29  (p.66)
+# @RECURSE region – RFA example (deprecated construct)
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Start of recurse region. A name is required.
+@RECURSE actionpass
+
+# Start of one rule region within the recurse region.
+@RULES
+# The pass converts literals (e.g., "single") to actions in context.
+_ACTION <- _LIT @@
+
+# End of recurse region. (@@RULES marker is optional).
+@@RECURSE
+# ....
+# A main rule region.
+@RULES
+   _POSTS [base] <- _soPOST
+_xWILD [matches=(_LIT _ACTION) recurse=(actionpass)]
+   _eoPOST [opt] @@ # Simplified rule for @POST actions region.
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 30  (p.67)
+# Dictionary file – English number words with numeric values
+# ─────────────────────────────────────────────────────────────────────────────
+
+# seventy s=number numeric=70
+# eighty s=number numeric=80
+# ninety s=number numeric=90
+# hundred s=number numeric=100
+# thousand s=number numeric=1000
+# million s=number numeric=1000000
+# billion s=number numeric=1000000000
+# trillion s=number numeric=1000000000000
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 31  (p.67-68)
+# num() function – convert text numbers to numeric values in a date rule
+# ─────────────────────────────────────────────────────────────────────────────
+
+@PRE
+<1,1> var("day");
+<3,3> var("day");
+<4,4> var("month");
+<5,5> var("year");
+
+@POST
+S("weekday") = N("day",1);
+S("day") = num(N("$text",3));
+S("month") = N("month",4);
+S("year") = num(N("$text",5));
+single();
+
+@RULES
+_date <-
+_xALPHA ### (1)
+[opt] ### (2)
+_xNUM ### (3)
+_xALPHA ### (4)
+_xNUM ### (5)
+@@
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 32  (p.68-69)
+# Arrays and lists – build, traverse, and copy an array
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Build array.
+L("arr")[0] = "red"; # Zero-based.
+L("arr")[1] = "orange";
+L("len") = arraylength(L("arr")); # Fetch array length.
+"array.txt" << "length=" << L("len") << "\n";
+
+L("ii") = 0; # Iterator.
+while (L("ii") < L("len")) { # While array index is valid...
+   L("val") = L("arr")[L("ii")]; # Fetch indexed array value.
+   # Do something with array element.
+"array.txt" << "val" << L("ii") << "=" << L("val") << "\n";
+L("ii")++; # Increment array index.
+}
+
+# Copy entire array.
+L("arr2") = L("arr"); # Assigning an array CREATES A COPY.
+L("arr2")[0] = "violet"; # Change value to validate it was copied.
+
+# print both arrays:
+"array.txt" << "array=" << L("arr") << "\n";
+"array.txt" << "array2=" << L("arr2") << "\n";
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 33  (p.70)
+# Confidence operator %% – accumulate evidence
+# ─────────────────────────────────────────────────────────────────────────────
+
+G("name confidence") = 80;
+# Add corroborating evidence at 70% standalone confidence:
+G("name confidence") = G("name confidence") %% 70;
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LISTING 34  (p.70)
+# Output operator << – write to file
+# ─────────────────────────────────────────────────────────────────────────────
+
+"output.txt" << "Hello, NLP++!" << "\n";

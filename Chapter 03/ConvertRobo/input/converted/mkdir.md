@@ -1,0 +1,36 @@
+
+# mkdir
+
+## Purpose
+Create a new directory (i. e. ,  folder). 
+
+
+## Syntax
+```
+returnedBool = mkdir(directoryStr)
+
+returnedBool - type: bool
+directoryStr- type: str
+
+```
+
+## Returns
+True if successful execution of command. 
+
+
+## Remarks
+Mkdir depends on the machine or operating system in use. Recommended to create one "level" of a directory path at a time,  to assure that the code is portable. 
+
+
+## Example
+```
+@CODE
+mkdir("c:\abc\myfolder"); # This will work on Windows OS even if abc doesn't exist. 
+@@CODE
+
+```
+
+## See Also
+
+
+Original HTML help file: [mkdir](https://visualtext.org/help/mkdir.htm)

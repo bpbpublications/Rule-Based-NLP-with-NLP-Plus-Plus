@@ -1,0 +1,15 @@
+entire: <span style="font-weight: bold;">1</span>
+    bold
+   span: _spanStart <span style="font-weight: bold;">
+   span: 1 1
+   span: _spanEnd </span>
+entire: <span style="font-weight: bold;">0</span>
+    bold
+   span: _spanStart <span style="font-weight: bold;">
+   span: 0 0
+   span: _spanEnd </span>
+entire: <span style="font-weight: bold;">0</span>
+    bold
+   span: _spanStart <span style="font-weight: bold;">
+   span: 0 0
+   span: _spanEnd </span>

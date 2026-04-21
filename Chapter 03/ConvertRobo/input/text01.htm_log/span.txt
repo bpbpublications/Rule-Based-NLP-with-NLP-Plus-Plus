@@ -1,0 +1,293 @@
+entire: <span style="font-weight: bold;"><!--kadov_tag{{</spaces>}}-->functionName(arg1, .... argN)</span>
+    bold
+   span: _spanStart <span style="font-weight: bold;">
+   span: functionName functionName
+   span: ( (
+   span: arg arg
+   span: 1 1
+   span: , ,
+   span: . .
+   span: . .
+   span: . .
+   span: . .
+   span: argN argN
+   span: ) )
+   span: _spanEnd </span>
+entire: <span style="color: #ff0000; font-weight: bold;">L</span>
+    bold
+   span: _spanStart <span style="color: #ff0000; font-weight: bold;">
+   span: L L
+   span: _spanEnd </span>
+entire: <span style="color: #ff0000; font-weight: bold;">L</span>
+    bold
+   span: _spanStart <span style="color: #ff0000; font-weight: bold;">
+   span: L L
+   span: _spanEnd </span>
+entire: <span style="color: #ff00ff;">&quot;var&quot;</span>
+   span: _spanStart <span style="color: #ff00ff;">
+   span: _quote &quot;
+   span: var var
+   span: _quote &quot;
+   span: _spanEnd </span>
+entire: <span style="color: #ff00ff;">&quot;output.txt&quot;</span>
+   span: _spanStart <span style="color: #ff00ff;">
+   span: _quote &quot;
+   span: output output
+   span: . .
+   span: txt txt
+   span: _quote &quot;
+   span: _spanEnd </span>
+entire: <span style="color: #ff0000; font-weight: bold;">L</span>
+    bold
+   span: _spanStart <span style="color: #ff0000; font-weight: bold;">
+   span: L L
+   span: _spanEnd </span>
+entire: <span style="color: #ff00ff;">&quot;var&quot;</span>
+   span: _spanStart <span style="color: #ff00ff;">
+   span: _quote &quot;
+   span: var var
+   span: _quote &quot;
+   span: _spanEnd </span>
+entire: <span style="color: #ff00ff;">&quot;\n&quot;</span>
+   span: _spanStart <span style="color: #ff00ff;">
+   span: _quote &quot;
+   span: \ \
+   span: n n
+   span: _quote &quot;
+   span: _spanEnd </span>
+entire: <span style="color: #ff0000; font-weight: bold;">L</span>
+    bold
+   span: _spanStart <span style="color: #ff0000; font-weight: bold;">
+   span: L L
+   span: _spanEnd </span>
+entire: <span style="color: #ff00ff;">&quot;local&quot;</span>
+   span: _spanStart <span style="color: #ff00ff;">
+   span: _quote &quot;
+   span: local local
+   span: _quote &quot;
+   span: _spanEnd </span>
+entire: <span style="font-family: monospace; color: #008000;"><!--kadov_tag{{</spaces>}}--># create a local variable.</span>
+   span: _spanStart <span style="font-family: monospace; color: #008000;">
+   span: # #
+   span: create create
+   span: a a
+   span: local local
+   span: variable variable
+   span: . .
+   span: _spanEnd </span>
+entire: <span style="color: #ff00ff;">&quot;output.txt&quot;</span>
+   span: _spanStart <span style="color: #ff00ff;">
+   span: _quote &quot;
+   span: output output
+   span: . .
+   span: txt txt
+   span: _quote &quot;
+   span: _spanEnd </span>
+entire: <span style="color: #ff0000; font-weight: bold;">L</span>
+    bold
+   span: _spanStart <span style="color: #ff0000; font-weight: bold;">
+   span: L L
+   span: _spanEnd </span>
+entire: <span style="color: #ff00ff;">&quot;local&quot;</span>
+   span: _spanStart <span style="color: #ff00ff;">
+   span: _quote &quot;
+   span: local local
+   span: _quote &quot;
+   span: _spanEnd </span>
+entire: <span style="color: #ff00ff;">&quot;\n&quot;</span>
+   span: _spanStart <span style="color: #ff00ff;">
+   span: _quote &quot;
+   span: \ \
+   span: n n
+   span: _quote &quot;
+   span: _spanEnd </span>
+entire: <span style="color: #800080; font-weight: bold;">return </span>
+    bold
+   span: _spanStart <span style="color: #800080; font-weight: bold;">
+   span: return return
+   span: _spanEnd </span>
+entire: <span style="color: #ff0000; font-weight: bold;">L</span>
+    bold
+   span: _spanStart <span style="color: #ff0000; font-weight: bold;">
+   span: L L
+   span: _spanEnd </span>
+entire: <span style="color: #ff00ff;">&quot;num&quot;</span>
+   span: _spanStart <span style="color: #ff00ff;">
+   span: _quote &quot;
+   span: num num
+   span: _quote &quot;
+   span: _spanEnd </span>
+entire: <span style="font-family: monospace; color: #008000;"><!--kadov_tag{{</spaces>}}--># recursive factorial function.</span>
+   span: _spanStart <span style="font-family: monospace; color: #008000;">
+   span: # #
+   span: recursive recursive
+   span: factorial factorial
+   span: function function
+   span: . .
+   span: _spanEnd </span>
+entire: <span style="color: #800080; font-weight: bold;">if </span>
+    bold
+   span: _spanStart <span style="color: #800080; font-weight: bold;">
+   span: if if
+   span: _spanEnd </span>
+entire: <span style="color: #ff0000; font-weight: bold;">L</span>
+    bold
+   span: _spanStart <span style="color: #ff0000; font-weight: bold;">
+   span: L L
+   span: _spanEnd </span>
+entire: <span style="color: #ff00ff;">&quot;num&quot;</span>
+   span: _spanStart <span style="color: #ff00ff;">
+   span: _quote &quot;
+   span: num num
+   span: _quote &quot;
+   span: _spanEnd </span>
+entire: <span style="color: #800080; font-weight: bold;">return </span>
+    bold
+   span: _spanStart <span style="color: #800080; font-weight: bold;">
+   span: return return
+   span: _spanEnd </span>
+entire: <span style="color: #800080; font-weight: bold;">return </span>
+    bold
+   span: _spanStart <span style="color: #800080; font-weight: bold;">
+   span: return return
+   span: _spanEnd </span>
+entire: <span style="color: #ff0000; font-weight: bold;">L</span>
+    bold
+   span: _spanStart <span style="color: #ff0000; font-weight: bold;">
+   span: L L
+   span: _spanEnd </span>
+entire: <span style="color: #ff00ff;">&quot;num&quot;</span>
+   span: _spanStart <span style="color: #ff00ff;">
+   span: _quote &quot;
+   span: num num
+   span: _quote &quot;
+   span: _spanEnd </span>
+entire: <span style="color: #ff0000; font-weight: bold;">L</span>
+    bold
+   span: _spanStart <span style="color: #ff0000; font-weight: bold;">
+   span: L L
+   span: _spanEnd </span>
+entire: <span style="color: #ff00ff;">&quot;num&quot;</span>
+   span: _spanStart <span style="color: #ff00ff;">
+   span: _quote &quot;
+   span: num num
+   span: _quote &quot;
+   span: _spanEnd </span>
+entire: <span style="color: #ff0000; font-weight: bold;">G</span>
+    bold
+   span: _spanStart <span style="color: #ff0000; font-weight: bold;">
+   span: G G
+   span: _spanEnd </span>
+entire: <span style="color: #ff00ff;">&quot;x&quot;</span>
+   span: _spanStart <span style="color: #ff00ff;">
+   span: _quote &quot;
+   span: x x
+   span: _quote &quot;
+   span: _spanEnd </span>
+entire: <span style="color: #ff00ff;">&quot;output.txt&quot;</span>
+   span: _spanStart <span style="color: #ff00ff;">
+   span: _quote &quot;
+   span: output output
+   span: . .
+   span: txt txt
+   span: _quote &quot;
+   span: _spanEnd </span>
+entire: <span style="color: #ff0000; font-weight: bold;">G</span>
+    bold
+   span: _spanStart <span style="color: #ff0000; font-weight: bold;">
+   span: G G
+   span: _spanEnd </span>
+entire: <span style="color: #ff00ff;">&quot;x&quot;</span>
+   span: _spanStart <span style="color: #ff00ff;">
+   span: _quote &quot;
+   span: x x
+   span: _quote &quot;
+   span: _spanEnd </span>
+entire: <span style="color: #ff00ff;">&quot;\n&quot;</span>
+   span: _spanStart <span style="color: #ff00ff;">
+   span: _quote &quot;
+   span: \ \
+   span: n n
+   span: _quote &quot;
+   span: _spanEnd </span>
+entire: <span style="color: #ff0000; font-weight: bold;">G</span>
+    bold
+   span: _spanStart <span style="color: #ff0000; font-weight: bold;">
+   span: G G
+   span: _spanEnd </span>
+entire: <span style="color: #ff00ff;">&quot;x&quot;</span>
+   span: _spanStart <span style="color: #ff00ff;">
+   span: _quote &quot;
+   span: x x
+   span: _quote &quot;
+   span: _spanEnd </span>
+entire: <span style="color: #ff00ff;">&quot;output.txt&quot;</span>
+   span: _spanStart <span style="color: #ff00ff;">
+   span: _quote &quot;
+   span: output output
+   span: . .
+   span: txt txt
+   span: _quote &quot;
+   span: _spanEnd </span>
+entire: <span style="color: #ff00ff;">&quot;4! = &quot;</span>
+   span: _spanStart <span style="color: #ff00ff;">
+   span: _quote &quot;
+   span: 4 4
+   span: ! !
+   span: = =
+   span: _quote &quot;
+   span: _spanEnd </span>
+entire: <span style="color: #ff00ff;">&quot;\n&quot;</span>
+   span: _spanStart <span style="color: #ff00ff;">
+   span: _quote &quot;
+   span: \ \
+   span: n n
+   span: _quote &quot;
+   span: _spanEnd </span>
+entire: <span style="font-weight: bold;">single</span>
+    bold
+   span: _spanStart <span style="font-weight: bold;">
+   span: single single
+   span: _spanEnd </span>
+entire: <span style="font-weight: bold;">group</span>
+    bold
+   span: _spanStart <span style="font-weight: bold;">
+   span: group group
+   span: _spanEnd </span>
+entire: <span style="font-weight: bold;">&lt;num,num&gt; pre_action_name(args....)</span>
+    bold
+   span: _spanStart <span style="font-weight: bold;">
+   span: _lt &lt;
+   span: num num
+   span: , ,
+   span: num num
+   span: _gt &gt;
+   span: pre pre
+   span: _ _
+   span: action action
+   span: _ _
+   span: name name
+   span: ( (
+   span: args args
+   span: . .
+   span: . .
+   span: . .
+   span: . .
+   span: ) )
+   span: _spanEnd </span>
+entire: <span style="font-weight: bold;">user</span>
+    bold
+   span: _spanStart <span style="font-weight: bold;">
+   span: user user
+   span: _spanEnd </span>
+entire: <span style="font-style: italic;">user</span>
+   span: _spanStart <span style="font-style: italic;">
+   span: user user
+   span: _spanEnd </span>
+entire: <span style="font-style: italic;">user::myfunction</span>
+   span: _spanStart <span style="font-style: italic;">
+   span: user user
+   span: : :
+   span: : :
+   span: myfunction myfunction
+   span: _spanEnd </span>

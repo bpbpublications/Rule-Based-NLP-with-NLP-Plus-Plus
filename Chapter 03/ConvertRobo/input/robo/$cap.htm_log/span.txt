@@ -1,0 +1,102 @@
+entire: <span style="font-weight: bold;">1</span>
+    bold
+   span: _spanStart <span style="font-weight: bold;">
+   span: 1 1
+   span: _spanEnd </span>
+entire: <span style="font-weight: bold;">0</span>
+    bold
+   span: _spanStart <span style="font-weight: bold;">
+   span: 0 0
+   span: _spanEnd </span>
+entire: <span style="font-weight: bold;"><font style="color: #008080;" color=#008080>WARNING</font></span>
+    bold
+   span: _spanStart <span style="font-weight: bold;">
+   span: _fontStart <font style="color: #008080;" color=#008080>
+   span: WARNING WARNING
+   span: _fontEnd </font>
+   span: _spanEnd </span>
+entire: <span style="color: #008080;">$cap is not identical to the @PRE action </span>
+   span: _spanStart <span style="color: #008080;">
+   span: $ $
+   span: cap cap
+   span: is is
+   span: not not
+   span: identical identical
+   span: to to
+   span: the the
+   span: @ @
+   span: PRE PRE
+   span: action action
+   span: _spanEnd </span>
+entire: <span style="font-weight: bold; color: #008080;">cap</span>
+    bold
+   span: _spanStart <span style="font-weight: bold; color: #008080;">
+   span: cap cap
+   span: _spanEnd </span>
+entire: <span style="color: #008080;">( ). $cap will traverse down to the leafiest node it can find, in order to perform its check. The @PRE action only chains down if the [s] flag is present in the associated phrase element(s). Also, $cap is not stopped by a [base] attribute in a node.</span>
+   span: _spanStart <span style="color: #008080;">
+   span: ( (
+   span: ) )
+   span: . .
+   span: $ $
+   span: cap cap
+   span: will will
+   span: traverse traverse
+   span: down down
+   span: to to
+   span: the the
+   span: leafiest leafiest
+   span: node node
+   span: it it
+   span: can can
+   span: find find
+   span: , ,
+   span: in in
+   span: order order
+   span: to to
+   span: perform perform
+   span: its its
+   span: check check
+   span: . .
+   span: The The
+   span: @ @
+   span: PRE PRE
+   span: action action
+   span: only only
+   span: chains chains
+   span: down down
+   span: if if
+   span: the the
+   span: [ [
+   span: s s
+   span: ] ]
+   span: flag flag
+   span: is is
+   span: present present
+   span: in in
+   span: the the
+   span: associated associated
+   span: phrase phrase
+   span: element element
+   span: ( (
+   span: s s
+   span: ) )
+   span: . .
+   span: Also Also
+   span: , ,
+   span: $ $
+   span: cap cap
+   span: is is
+   span: not not
+   span: stopped stopped
+   span: by by
+   span: a a
+   span: [ [
+   span: base base
+   span: ] ]
+   span: attribute attribute
+   span: in in
+   span: a a
+   span: node node
+   span: . .
+   span: _spanEnd </span>

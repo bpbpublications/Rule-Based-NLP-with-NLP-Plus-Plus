@@ -1,0 +1,26 @@
+
+# phraselength
+
+## Purpose
+Get the number of nodes in a concept *aConcept*'s phrase. 
+
+
+## Syntax
+```
+returnedNumber = phraselength(aConcept);
+
+returnedNumber - type: int
+aConcept - type: con
+
+```
+
+## Returns
+
+## Remarks
+
+## Example
+[sortphrase](sortphrase.md), [Knowledge Base Functions](Table_of_Knowledge_Base_Functions.md)
+
+
+
+Original HTML help file: [phraselength](https://visualtext.org/help/phraselength.htm)

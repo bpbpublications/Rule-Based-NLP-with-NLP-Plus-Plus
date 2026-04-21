@@ -1,0 +1,10 @@
+{
+    "visualText": [
+        {
+            "name": "Analyzer",
+            "type": "state",
+            "currentTextFile": "c:\\Users\\David de Hilster\\.vscode\\extensions\\dehilster.nlp-2.49.6\\nlp-engine\\analyzers\\nlpfix-analyzers\\nlp\\input\\text.txt",
+            "currentPassFile": "c:\\Users\\David de Hilster\\.vscode\\extensions\\dehilster.nlp-2.49.6\\nlp-engine\\analyzers\\nlpfix-analyzers\\nlp\\spec\\c:\\Users\\David de Hilster\\.vscode\\extensions\\dehilster.nlp-2.49.6\\nlp-engine\\analyzers\\nlpfix-analyzers\\nlp\\spec\\c:\\Users\\David de Hilster\\.vscode\\extensions\\dehilster.nlp-2.49.6\\nlp-engine\\analyzers\\nlpfix-analyzers\\nlp\\spec\\c:\\git\\nlp-engine-windows\\analyzers\\nlp\\spec\\personAttributes.nlp"
+        }
+    ]
+}

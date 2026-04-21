@@ -1,0 +1,45 @@
+
+# cbuf
+
+## Purpose
+Send output to user-supplied buffer. 
+
+
+## Syntax
+```
+returnedOstream = cbuf()
+
+returnedOstream - type: ostream
+
+```
+
+## Returns
+
+## Remarks
+For use in embedded or standalone analyzers. User may supply an output buffer to an API call such as nlp->analyze(). Then sending output to cbuf() will write to the user-supplied output stream. 
+
+
+## Example
+```
+@CODE
+
+# In VisualText,  output to a file. Outside VisualText,  output to user-supplied buffer. 
+
+if (interactive())
+
+G("out") = "buf. txt";
+
+else
+
+G("out") = cbuf();
+
+G("out")<< "Hello output buffer! "<< "\n";
+
+@@CODE
+
+```
+
+## See Also
+
+
+Original HTML help file: [cbuf](https://visualtext.org/help/cbuf.htm)
